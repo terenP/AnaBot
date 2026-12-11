@@ -1,0 +1,39 @@
+{
+  "server": {
+    "host": "nawalaj.anarchia.gg",
+    "port": 25565,
+    "version": "1.20.1"
+  },
+  "settings": {
+    "autoReconnect": false,
+    "reconnectDelay": 5000,
+    "acceptTpa": false,
+    "stayViewDistance": 2,
+    "stayIntervalSec": 15,
+    "autoPowerSaveOnStay": false,
+    "joinDelayMs": 12000,
+    "debug": false,
+    "powerSave": {
+      "viewDistance": 2,
+      "disablePhysics": true,
+      "antiAfkTwitch": true,
+      "twitchIntervalSec": 60
+    },
+    "enforceAnarchiaPasswordRequirements": false
+  },
+  "bots": [
+    {
+      "username": "Marekogarek123",
+      "password": "Zaratoxx@4",
+      "proxy": "xd",
+      "enabled": true
+    },
+    {
+      "username": "KrasnalowyPies",
+      "password": "KraPie@zZxX1223@",
+      "proxy": null,
+      "enabled": true
+    }
+  ],
+  "proxyNodes": {}
+}

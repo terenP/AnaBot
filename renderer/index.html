@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+    <title>AnaBot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- MAIN APP -->
+    <div id="app-screen" class="screen">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <h1>
+                    <img src="../assets/anabot.ico" alt="AnaBot icon" class="app-icon">
+                    AnaBot
+                </h1>
+                <span class="badge badge-green">v0.9</span>
+            </div>
+            <div class="header-right">
+                <button id="btn-settings" class="btn btn-icon" title="Settings">⚙️</button>
+                <button id="btn-start-all" class="btn btn-success">▶ Start All</button>
+                <button id="btn-stop-all" class="btn btn-danger">⏹ Stop All</button>
+                <button id="btn-stay-all" class="btn btn-primary">🧍 Stay All</button>
+                <button id="btn-unstay-all" class="btn btn-secondary">🛑 Unstay All</button>
+            </div>
+            <div class="window-controls">
+                <button id="window-minimize" class="window-control" title="Minimalizuj">−</button>
+                <button id="window-maximize" class="window-control" title="Maksymalizuj">□</button>
+                <button id="window-close" class="window-control window-control-close" title="Zamknij">×</button>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div id="dashboard-view" class="main-layout tab-view active-view">
+            <!-- BOT LIST -->
+            <aside class="sidebar">
+                <button type="button" id="tab-dashboard" class="dashboard-sidebar-tab active" aria-label="Pulpit">
+                    <span class="dashboard-sidebar-dot"></span>
+                    <span class="dashboard-sidebar-label">
+                        <strong>🏠 Pulpit</strong>
+                        <small>Widok wszystkich botów</small>
+                    </span>
+                </button>
+                <div class="sidebar-header">
+                    <h2>Bots</h2>
+                    <button id="btn-add-bot" class="btn btn-sm btn-primary">+ Add</button>
+                </div>
+                <div id="bot-list" class="bot-list">
+                    <!-- filled by JS -->
+                </div>
+            </aside>
+
+            <!-- CONTENT -->
+            <main class="content">
+                <!-- Bot detail panel -->
+                <div id="bot-detail" class="panel hidden">
+                    <div class="panel-header">
+                        <h2 id="detail-name"></h2>
+                        <span id="detail-state" class="badge"></span>
+                    </div>
+
+                    <!-- Credentials -->
+                    <div class="panel-section">
+                        <h3 class="section-title">🔑 Credentials</h3>
+                        <div class="field-row">
+                            <label>Username</label>
+                            <input type="text" id="detail-username" placeholder="BotNick" spellcheck="false">
+                        </div>
+                        <div class="field-row">
+                            <label>Password</label>
+                            <input type="password" id="detail-password" placeholder="••••••">
+                            <button class="btn btn-sm btn-icon" id="detail-toggle-pw" title="Show/Hide">👁</button>
+                        </div>
+                        <div class="field-row-actions">
+                            <button class="btn btn-sm btn-primary" id="detail-save-creds">💾 Save</button>
+                            <span id="detail-save-msg" class="save-msg"></span>
+                        </div>
+                    </div>
+
+                    <!-- Live Status -->
+                    <div class="panel-section">
+                        <h3 class="section-title">📊 Status</h3>
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <span class="status-label">Connection</span>
+                                <span id="detail-connected" class="status-value">—</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Stay Mode</span>
+                                <span id="detail-staying" class="status-value">—</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Power Save</span>
+                                <span id="detail-powersave" class="status-value">—</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">TPA</span>
+                                <span id="detail-tpa" class="status-value">—</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Chat</span>
+                                <span id="detail-muted" class="status-value">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="panel-section">
+                        <h3 class="section-title">⚡ Actions</h3>
+                        <div class="panel-actions">
+                            <button class="btn btn-success" data-action="start">▶ Start</button>
+                            <button class="btn btn-danger" data-action="stop">⏹ Stop</button>
+                            <button class="btn btn-primary" data-action="stay">🧍 Stay</button>
+                            <button class="btn btn-secondary" data-action="stopStay">🛑 Unstay</button>
+                            <button class="btn btn-secondary" data-action="toggleTpa">TPA Toggle</button>
+                            <button class="btn btn-secondary" data-action="toggleMute">🔇 Mute</button>
+                            <button class="btn btn-warning" data-action="remove">🗑 Remove</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat -->
+                    <div class="panel-section">
+                        <h3 class="section-title">💬 Chat / Command</h3>
+                        <div class="panel-chat">
+                            <input type="text" id="chat-input" placeholder="Message or /command (e.g. /spawn)" spellcheck="false">
+                            <button class="btn btn-primary" id="chat-send">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard panel -->
+                <div id="dashboard-panel" class="dashboard-panel">
+                    <div class="dashboard-header">
+                        <h2>Pulpit</h2>
+                        <span id="dashboard-summary" class="dashboard-summary">0 bots</span>
+                    </div>
+                    <div id="dashboard-bots" class="dashboard-bots"></div>
+                </div>
+
+                <!-- Log panel -->
+                <div class="log-panel">
+                    <div class="log-header">
+                        <h3>📋 Log</h3>
+                        <button id="btn-clear-log" class="btn btn-sm btn-secondary">Clear</button>
+                    </div>
+                    <div id="log-output" class="log-output"></div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SETTINGS MODAL -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>⚙️ Settings</h2>
+                    <button id="settings-close" class="btn btn-icon">✕</button>
+                </div>
+                <div class="modal-body">
+                    <fieldset>
+                        <legend>Server</legend>
+                        <label>Host: <input type="text" id="set-host" placeholder="localhost"></label>
+                        <label>Port: <input type="number" id="set-port" placeholder="25565"></label>
+                        <label>Version: <input type="text" id="set-version" placeholder="1.20.1"></label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Stay / AFK</legend>
+                        <label>View Distance: <input type="number" id="set-stay-vd" min="2" max="32" placeholder="2"></label>
+                        <label>Anti-AFK Interval (s): <input type="number" id="set-stay-interval" min="5" max="120" placeholder="15"></label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Connection</legend>
+                        <label><input type="checkbox" id="set-reconnect"> Auto Reconnect</label>
+                        <label>Reconnect Delay (ms): <input type="number" id="set-reconnect-delay" placeholder="5000"></label>
+                        <label>Join Delay (ms): <input type="number" id="set-join-delay" placeholder="12000"></label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Anarchia</legend>
+                        <label><input type="checkbox" id="set-anarchia-password"> Uwzględnij wymagania anarchia dla hasła</label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Debug</legend>
+                        <label><input type="checkbox" id="set-debug"> Debug — szczegółowe logi</label>
+                    </fieldset>
+                </div>
+                <div class="modal-footer">
+                    <button id="settings-save" class="btn btn-primary">💾 Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD BOT MODAL -->
+        <div id="add-bot-modal" class="modal hidden">
+            <div class="modal-content modal-sm">
+                <div class="modal-header">
+                    <h2>+ Add Bot</h2>
+                    <button id="add-bot-close" class="btn btn-icon">✕</button>
+                </div>
+                <div class="modal-body">
+                    <label>Username: <input type="text" id="add-username" placeholder="BotNick"></label>
+                    <label>Password: <input type="password" id="add-password" placeholder="Password"></label>
+                    <div id="add-password-error" class="save-msg" role="alert"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="add-bot-save" class="btn btn-primary">Add & Connect</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

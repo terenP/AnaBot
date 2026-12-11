@@ -1,0 +1,43 @@
+{
+  "name": "anabot",
+  "version": "0.9.0",
+  "description": "AnaBot – Anarchia.gg AFK Bot",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win nsis",
+    "build:dir": "electron-builder --dir"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1",
+    "mineflayer": "^4.20.0",
+    "vec3": "^0.1.10"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.anabot.app",
+    "productName": "AnaBot",
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "assets/anabot.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": true
+    }
+  },
+  "author": "SuperK0d",
+  "license": "MIT",
+  "private": false,
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

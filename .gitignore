@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+out/
+*.log
+.env
+.env.*
+!.env.example
+
+# Local Electron and OS files
+Thumbs.db
+.DS_Store
